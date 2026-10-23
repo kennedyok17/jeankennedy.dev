@@ -37,8 +37,9 @@ function About() {
 
                     <div className="about-cv-buttons">
 
+
                         <a
-                            href="/cv/CV_Jean_KennedyV4.pdf"
+                            href="/cv/V4_Jean_Kennedy.pdf"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="btn-secondary"
@@ -47,12 +48,13 @@ function About() {
                         </a>
 
                         <a
-                            href="/cv/CV_Jean_KennedyV4.pdf"
+                            href="/cv/V4_Jean_Kennedy.pdf"
                             download="Jean_Kennedy_CV_V4.pdf"
                             className="btn-primary"
                         >
                             Descargar CV
                         </a>
+
 
 
                     </div>
