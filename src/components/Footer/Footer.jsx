@@ -20,7 +20,7 @@ function Footer(){
                 </h3>
 
                 <p>
-                    Backend Developer • Java • Spring Boot • React
+                    Desarrollador de Software • Redes y Telecomunicaciones
                 </p>
 
                 <div className="footer-social">
@@ -29,6 +29,7 @@ function Footer(){
                         href="https://github.com/kennedyok17"
                         target="_blank"
                         rel="noreferrer"
+                        aria-label="GitHub de Jean Kennedy"
                     >
                         <FaGithub/>
                     </a>
@@ -37,6 +38,7 @@ function Footer(){
                         href="https://www.linkedin.com/in/kennedyook17/"
                         target="_blank"
                         rel="noreferrer"
+                        aria-label="LinkedIn de Jean Kennedy"
                     >
                         <FaLinkedin/>
                     </a>

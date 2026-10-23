@@ -40,8 +40,11 @@ function Contact() {
                     Contacto
                 </span>
 
+                <h2 className="section-title">
+                    Hablemos
+                </h2>
 
-                <p> <br />
+                <p>
                     Actualmente me encuentro desarrollando proyectos y siempre
                     estoy abierto a nuevas oportunidades, colaboraciones o
                     propuestas profesionales.
@@ -50,6 +53,7 @@ function Contact() {
                 <div className="contact-cards">
 
                     <button
+                        type="button"
                         onClick={copyEmail}
                         className="contact-card"
                     >

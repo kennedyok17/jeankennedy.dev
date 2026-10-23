@@ -31,6 +31,13 @@
     margin:20px 0;
 }
 
+.contact .section-title::after{
+
+    margin-left:auto;
+
+    margin-right:auto;
+}
+
 .contact p{
 
     color:var(--text-secondary);

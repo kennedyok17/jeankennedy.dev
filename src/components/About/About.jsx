@@ -24,15 +24,15 @@ function About() {
                     </span>
 
                     <h2 className="section-title">
-                        Transformando ideas en soluciones
+                        Perfil profesional
                     </h2>
 
                     <p>
-                        Mi objetivo es seguir fortaleciendo mis habilidades
-                        en desarrollo de software y redes informáticas,
-                        participando en proyectos que representen nuevos
-                        desafíos y me permitan contribuir con soluciones
-                        tecnológicas de valor.
+                        Combino experiencia en desarrollo de software empresarial
+                        y soporte de telecomunicaciones. He participado en el ciclo
+                        de construcción de aplicaciones web, desde el análisis y
+                        diseño hasta su implementación, y en la atención de
+                        incidencias de conectividad para clientes empresariales.
                     </p>
 
                     <div className="about-cv-buttons">
@@ -65,15 +65,12 @@ function About() {
 
                     <div className="info-card">
 
-                        <h3>Actualmente</h3>
+                        <h3>Formación académica</h3>
 
                         <ul className="info-list">
 
                             <li>Estudiante de Ingeniería de Sistemas e Informática</li>
-
-                            <li>Desarrollando un sistema ERP</li>
-
-                            <li>Aprendizaje continuo de nuevas tecnologías</li>
+                            <li>Orientación al desarrollo de software y redes</li>
 
                         </ul>
 
@@ -89,9 +86,9 @@ function About() {
 
                     <div className="info-card">
 
-                        <h3>Stack</h3>
+                        <h3>Enfoque profesional</h3>
 
-                        <p>Java • Spring Boot • React • MySQL</p>
+                        <p>Aplicaciones empresariales • Telecomunicaciones</p>
 
                     </div>
 

@@ -1,171 +1,113 @@
 import { motion } from "framer-motion";
+import {
+    FaChartBar,
+    FaCode,
+    FaDatabase,
+    FaLaptopCode,
+    FaNetworkWired,
+    FaServer,
+    FaTools
+} from "react-icons/fa";
 
 import "./Technologies.css";
 import { fadeUp, staggerContainer } from "../../animations";
 
-import {
-    FaJava,
-    FaReact,
-    FaGitAlt
-} from "react-icons/fa";
-
-import {
-    SiSpringboot,
-    SiMysql,
-    SiJavascript,
-    SiHtml5,
-    SiCss,
-    SiPhp,
-    SiPython
-} from "react-icons/si";
+const techCategories = [
+    {
+        category: "Programación",
+        icon: FaCode,
+        items: ["Java", "JavaScript", "SQL", "VBA básico"]
+    },
+    {
+        category: "Frontend",
+        icon: FaLaptopCode,
+        items: ["HTML5", "CSS3", "JavaScript", "Thymeleaf", "React"]
+    },
+    {
+        category: "Backend",
+        icon: FaServer,
+        items: ["Java", "Spring Boot", "Spring Security"]
+    },
+    {
+        category: "Bases de datos",
+        icon: FaDatabase,
+        items: ["MySQL", "SQL Server", "MongoDB"]
+    },
+    {
+        category: "Herramientas",
+        icon: FaTools,
+        items: ["Git", "GitHub", "Visual Studio", "Visual Studio Code"]
+    },
+    {
+        category: "Ofimática y datos",
+        icon: FaChartBar,
+        items: [
+            "Excel intermedio",
+            "Fórmulas y tablas dinámicas",
+            "Macros VBA",
+            "Word",
+            "PowerPoint",
+            "Power BI básico"
+        ]
+    },
+    {
+        category: "Redes y telecomunicaciones",
+        icon: FaNetworkWired,
+        items: [
+            "Diagnóstico de conectividad",
+            "Atención de incidencias empresariales"
+        ]
+    }
+];
 
 function Technologies() {
-
-    const techCategories = [
-        {
-            category: "Frontend",
-            items: [
-                {
-                    icon: <FaReact />,
-                    title: "React",
-                    description: "Modern Frontend"
-                },
-                {
-                    icon: <SiJavascript />,
-                    title: "JavaScript",
-                    description: "Web Development"
-                },
-                {
-                    icon: <SiHtml5 />,
-                    title: "HTML5",
-                    description: "Markup"
-                },
-                {
-                    icon: <SiCss />,
-                    title: "CSS3",
-                    description: "Responsive Design"
-                }
-            ]
-        },
-        {
-            category: "Backend",
-            items: [
-                {
-                    icon: <FaJava />,
-                    title: "Java",
-                    description: "Backend Development"
-                },
-                {
-                    icon: <SiSpringboot />,
-                    title: "Spring Boot",
-                    description: "REST APIs"
-                },
-                {
-                    icon: <SiPhp />,
-                    title: "PHP",
-                    description: "Backend Development"
-                },
-                {
-                    icon: <SiPython />,
-                    title: "Python",
-                    description: "Scripting & Datos"
-                }
-            ]
-        },
-        {
-            category: "Base de datos",
-            items: [
-                {
-                    icon: <SiMysql />,
-                    title: "MySQL",
-                    description: "Database"
-                }
-            ]
-        },
-        {
-            category: "Herramientas",
-            items: [
-                {
-                    icon: <FaGitAlt />,
-                    title: "Git",
-                    description: "Version Control"
-                }
-            ]
-        }
-    ];
-
     return (
-
         <section className="technologies" id="technologies">
-
             <div className="tech-container">
-
                 <div className="section-header">
-
-                    <span className="section-tag">
-                        Tecnologías
-                    </span>
-
-                    <h2 className="section-title">
-                        Tecnologías con las que trabajé
-                    </h2>
-
+                    <span className="section-tag">Tecnologías</span>
+                    <h2 className="section-title">Conocimientos técnicos</h2>
                     <p>
-                        Estas son las tecnologías con las que he tenido la
-                        oportunidad de trabajar, y en las que sigo aprendiendo
-                        y mejorando día a día.
+                        Tecnologías y herramientas que he utilizado en desarrollo,
+                        análisis de datos y soporte de telecomunicaciones.
                     </p>
-
                 </div>
 
-                {techCategories.map((group) => (
+                <motion.div
+                    className="tech-grid"
+                    variants={staggerContainer}
+                    initial="hidden"
+                    whileInView="show"
+                    viewport={{ once: true, amount: 0.1 }}
+                >
+                    {techCategories.map((group) => {
+                        const Icon = group.icon;
 
-                    <div className="tech-category" key={group.category}>
-
-                        <h3 className="tech-category-title">
-                            {group.category}
-                        </h3>
-
-                        <motion.div
-                            className="tech-grid"
-                            variants={staggerContainer}
-                            initial="hidden"
-                            whileInView="show"
-                            viewport={{ once:true }}
-                        >
-
-                            {group.items.map((tech, index) => (
-
-                                <motion.div
-                                    className="tech-card"
-                                    variants={fadeUp}
-                                    key={index}
-                                >
-
-                                    <div className="tech-icon">
-                                        {tech.icon}
+                        return (
+                            <motion.article
+                                className="tech-card"
+                                variants={fadeUp}
+                                key={group.category}
+                            >
+                                <div className="tech-card-heading">
+                                    <div className="tech-icon" aria-hidden="true">
+                                        <Icon />
                                     </div>
+                                    <h3>{group.category}</h3>
+                                </div>
 
-                                    <h3>{tech.title}</h3>
-
-                                    <p>{tech.description}</p>
-
-                                </motion.div>
-
-                            ))}
-
-                        </motion.div>
-
-                    </div>
-
-                ))}
-
+                                <ul className="tech-list">
+                                    {group.items.map((item) => (
+                                        <li key={item}>{item}</li>
+                                    ))}
+                                </ul>
+                            </motion.article>
+                        );
+                    })}
+                </motion.div>
             </div>
-
         </section>
-
     );
-
 }
 
 export default Technologies;

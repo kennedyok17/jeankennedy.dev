@@ -61,6 +61,24 @@ a:focus-visible {
     border-radius: 8px;
 }
 
+.skip-link {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 3000;
+    padding: 12px 18px;
+    color: #08120f;
+    background: var(--primary);
+    border-radius: 10px;
+    font-weight: 700;
+    text-decoration: none;
+    transform: translateY(-150%);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
 button,
 a,
 input,
@@ -165,6 +183,10 @@ body::after {
     mix-blend-mode: overlay;
 
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+section[id] {
+    scroll-margin-top: 110px;
 }
 /* ============================= */
 /* VARIABLES                     */

@@ -6,6 +6,7 @@ import "./App.css";
 import Navbar from "./components/Navbar/Navbar";
 import Hero from "./components/Hero/Hero";
 import About from "./components/About/About";
+import Experience from "./components/Experience/Experience";
 import Technologies from "./components/Technologies/Technologies";
 import Projects from "./components/Projects/Projects";
 import Contact from "./components/Contact/Contact";
@@ -32,13 +33,19 @@ function App() {
   return (
     <>
       <Toaster position="bottom-right" richColors />
+      <a className="skip-link" href="#main-content">
+        Ir al contenido principal
+      </a>
       <div className="cursor-spotlight" aria-hidden="true"></div>
       <Navbar />
-      <Hero />
-      <About />
-      <Technologies />
-      <Projects />
-      <Contact />
+      <main id="main-content">
+        <Hero />
+        <About />
+        <Experience />
+        <Technologies />
+        <Projects />
+        <Contact />
+      </main>
       <Footer />
     </>
   );

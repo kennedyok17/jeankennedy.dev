@@ -371,55 +371,6 @@
 }
 
 /* ============================= */
-/* ESTADÍSTICAS */
-/* ============================= */
-
-.project-stats{
-
-    display:flex;
-
-    align-items:center;
-
-    margin-bottom:10px;
-}
-
-.stat{
-
-    flex:1;
-
-    display:flex;
-
-    flex-direction:column;
-
-    align-items:center;
-
-    text-align:center;
-
-    padding:0 12px;
-}
-
-.stat:not(:first-child){
-
-    border-left:1px solid var(--border);
-}
-
-.stat strong{
-
-    font-size:1.4rem;
-
-    color:var(--primary);
-}
-
-.stat span{
-
-    color:var(--text-secondary);
-
-    font-size:.85rem;
-
-    margin-top:4px;
-}
-
-/* ============================= */
 /* MODAL DE DETALLE */
 /* ============================= */
 
@@ -465,6 +416,34 @@
     border-radius:var(--radius-lg);
 
     box-shadow:0 30px 80px rgba(0,0,0,.5);
+}
+
+@media (max-width: 600px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-card,
+    .modal-content {
+        padding: 20px;
+    }
+
+    .modal-overlay {
+        padding: 10px;
+    }
+
+    .modal-content {
+        max-height: calc(100vh - 20px);
+    }
+
+    .project-content h3 {
+        font-size: 1.55rem;
+        padding-right: 24px;
+    }
+
+    .project-thumbs button {
+        width: 88px;
+    }
 }
 
 .modal-close{

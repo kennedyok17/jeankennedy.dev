@@ -31,19 +31,22 @@ function SocialLinks() {
                 href="https://github.com/kennedyok17"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="GitHub de Jean Kennedy"
             >
                 <FaGithub />
             </a>
 
             <a
-                href="https://www.linkedin.com/in/jkennedyok17/"
+                href="https://www.linkedin.com/in/kennedyook17/"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="LinkedIn de Jean Kennedy"
             >
                 <FaLinkedin />
             </a>
 
             <button
+                type="button"
                 onClick={copyEmail}
                 aria-label="Copiar correo"
             >
@@ -51,7 +54,7 @@ function SocialLinks() {
             </button>
 
             <a
-                href="/cv/CV_Jean_KennedyV2.pdf"
+                href="/cv/V4_Jean_Kennedy.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Ver CV"

@@ -1,14 +1,14 @@
 .about{
 
-    min-height:100vh;
-
     display:flex;
 
     justify-content:center;
 
     align-items:center;
 
-    padding:120px 20px;
+    padding:100px 20px;
+
+    scroll-margin-top:100px;
 }
 
 .about-container{
@@ -163,6 +163,16 @@
 
         grid-template-columns:1fr;
 
+        gap: 45px;
+
+    }
+
+    .about h2 {
+        font-size: 2.2rem;
+    }
+
+    .about-left p {
+        font-size: 1.08rem;
     }
 
 }

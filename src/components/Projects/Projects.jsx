@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { HiOutlineX } from "react-icons/hi";
@@ -12,30 +12,24 @@ import erpInventario from "../../assets/images/SistemaERP/Inventario.png";
 
 const projects = [
     {
-        title: "Sistema ERP",
-        status: "En desarrollo",
+        title: "Sistema ERP — Resorcorp",
+        status: "Implementado",
         description:
-            "Sistema de gestión empresarial desarrollado para una empresa privada.",
+            "Aplicación web empresarial desarrollada con Java, Spring Boot y MySQL, orientada a la gestión de inventarios, productos, clientes y procesos de despacho.",
 
         features: [
-            "Inventario",
-            "Clientes",
-            "Vehículos",
-            "Usuarios",
-            "Roles",
-            "Asistencia"
+            "Gestión de productos y clientes",
+            "Control de inventarios",
+            "Registro de ingresos y salidas",
+            "Gestión de despachos",
+            "Trazabilidad mediante Kardex",
+            "Gestión de usuarios y roles"
         ],
 
         architecture: [
-            { layer: "Vistas", items: ["Thymeleaf"] },
+            { layer: "Frontend", items: ["Thymeleaf", "JavaScript"] },
             { layer: "Backend", items: ["Java", "Spring Boot", "Spring Security"] },
             { layer: "Base de datos", items: ["MySQL"] }
-        ],
-
-        stats: [
-            { value: "+6", label: "Módulos" },
-            { value: "+25", label: "Tablas" },
-            { value: "Java", label: "Spring Boot" }
         ],
 
         screenshots: [
@@ -102,24 +96,46 @@ function ProjectCard({ project, onOpen }) {
 function ProjectModal({ project, onClose }) {
 
     const [currentImage, setCurrentImage] = useState(0);
+    const modalRef = useRef(null);
+    const closeButtonRef = useRef(null);
 
     useEffect(() => {
 
-        document.body.style.overflow = "hidden";
+        const previousOverflow = document.body.style.overflow;
+        const previouslyFocusedElement = document.activeElement;
 
         const handleKeyDown = (e) => {
 
             if (e.key === "Escape") onClose();
 
+            if (e.key === "Tab" && modalRef.current) {
+                const focusableElements = modalRef.current.querySelectorAll(
+                    "button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])"
+                );
+                const firstElement = focusableElements[0];
+                const lastElement = focusableElements[focusableElements.length - 1];
+
+                if (e.shiftKey && document.activeElement === firstElement) {
+                    e.preventDefault();
+                    lastElement?.focus();
+                } else if (!e.shiftKey && document.activeElement === lastElement) {
+                    e.preventDefault();
+                    firstElement?.focus();
+                }
+            }
+
         };
 
+        document.body.style.overflow = "hidden";
+        closeButtonRef.current?.focus();
         window.addEventListener("keydown", handleKeyDown);
 
         return () => {
 
-            document.body.style.overflow = "";
+            document.body.style.overflow = previousOverflow;
 
             window.removeEventListener("keydown", handleKeyDown);
+            previouslyFocusedElement?.focus();
 
         };
 
@@ -137,6 +153,11 @@ function ProjectModal({ project, onClose }) {
 
             <motion.div
                 className="modal-content"
+                ref={modalRef}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="project-modal-title"
+                aria-describedby="project-modal-description"
                 initial={{ opacity:0, scale:.95, y:20 }}
                 animate={{ opacity:1, scale:1, y:0 }}
                 exit={{ opacity:0, scale:.95, y:20 }}
@@ -147,6 +168,7 @@ function ProjectModal({ project, onClose }) {
                 <button
                     type="button"
                     className="modal-close"
+                    ref={closeButtonRef}
                     onClick={onClose}
                     aria-label="Cerrar"
                 >
@@ -185,6 +207,7 @@ function ProjectModal({ project, onClose }) {
                                 className={i === currentImage ? "active" : ""}
                                 onClick={() => setCurrentImage(i)}
                                 aria-label={shot.label}
+                                aria-pressed={i === currentImage}
                             >
                                 <img src={shot.src} alt={shot.label} loading="lazy" decoding="async" />
                             </button>
@@ -201,11 +224,11 @@ function ProjectModal({ project, onClose }) {
                         {project.status}
                     </span>
 
-                    <h3>
+                    <h3 id="project-modal-title">
                         {project.title}
                     </h3>
 
-                    <p>
+                    <p id="project-modal-description">
                         {project.description}
                     </p>
 
@@ -242,22 +265,6 @@ function ProjectModal({ project, onClose }) {
                                     ))}
 
                                 </div>
-
-                            </div>
-
-                        ))}
-
-                    </div>
-
-                    <div className="project-stats">
-
-                        {project.stats.map((stat, i) => (
-
-                            <div className="stat" key={i}>
-
-                                <strong>{stat.value}</strong>
-
-                                <span>{stat.label}</span>
 
                             </div>
 

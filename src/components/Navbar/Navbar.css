@@ -86,7 +86,7 @@
 .nav-links {
 
     display: flex;
-    gap: 40px;
+    gap: 28px;
 }
 
 .nav-links a {
@@ -139,6 +139,24 @@
 
 @media (max-width:768px){
 
+    .navbar {
+        padding: 8px 0;
+    }
+
+    .navbar-container {
+        margin: 0 12px;
+        padding: 8px 16px;
+    }
+
+    .logo img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .logo span {
+        font-size: 1.1rem;
+    }
+
     .menu-button{
 
         display:block;
@@ -148,12 +166,12 @@
 
         position: fixed;
 
-        top:110px;
+        top:90px;
         right:-100%;
 
         width:100%;
 
-        height:calc(100vh - 110px);
+        height:calc(100vh - 90px);
 
         background:var(--background);
 

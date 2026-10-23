@@ -6,10 +6,10 @@ import { fadeLeft } from "../../animations";
 
 function Hero() {
     return (
-        <section className="hero">
+        <section className="hero" id="home">
 
-            <div className="hero-light"></div>
-            <div className="hero-grid"></div>
+            <div className="hero-light" aria-hidden="true"></div>
+            <div className="hero-grid" aria-hidden="true"></div>
 
             <div className="hero-container">
 
@@ -33,12 +33,12 @@ function Hero() {
                     </h2>
 
                     <p className="hero-description">
-                        Soy estudiante de Ingeniería de Sistemas 
-                        e Informática, apasionado por la tecnología 
-                        y el aprendizaje continuo. Me interesa el desarrollo 
-                        de software y las redes informáticas, áreas en las que 
-                        busco fortalecer mis conocimientos para contribuir con 
-                        soluciones tecnológicas eficientes e innovadoras.
+                        Estudiante de Ingeniería de Sistemas e Informática, con
+                        experiencia en el análisis, desarrollo e implementación de
+                        aplicaciones web empresariales utilizando Java, Spring Boot
+                        y MySQL. Cuento además con experiencia en telecomunicaciones,
+                        atención de incidencias técnicas y diagnóstico de problemas
+                        de conectividad en entornos empresariales.
                     </p>
 
                     <div className="hero-buttons">

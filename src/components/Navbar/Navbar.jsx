@@ -46,6 +46,23 @@ function Navbar() {
 
     }, []);
 
+    useEffect(() => {
+        if (!menuOpen) return undefined;
+
+        const previousOverflow = document.body.style.overflow;
+        const handleKeyDown = (event) => {
+            if (event.key === "Escape") setMenuOpen(false);
+        };
+
+        document.body.style.overflow = "hidden";
+        window.addEventListener("keydown", handleKeyDown);
+
+        return () => {
+            document.body.style.overflow = previousOverflow;
+            window.removeEventListener("keydown", handleKeyDown);
+        };
+    }, [menuOpen]);
+
     return (
 
         <header className={`navbar ${scrolled ? "scrolled" : ""}`}>
@@ -53,7 +70,7 @@ function Navbar() {
             <div className="navbar-container">
 
                 <a
-                    href="#"
+                    href="#home"
                     className="logo"
                     onClick={() => setMenuOpen(false)}
                 >
@@ -70,7 +87,11 @@ function Navbar() {
 
                 </a>
 
-                <nav className={menuOpen ? "nav-links active" : "nav-links"}>
+                <nav
+                    id="primary-navigation"
+                    aria-label="Navegación principal"
+                    className={menuOpen ? "nav-links active" : "nav-links"}
+                >
 
                     <a
                         href="#about"
@@ -78,6 +99,14 @@ function Navbar() {
                         onClick={() => setMenuOpen(false)}
                     >
                         Sobre mí
+                    </a>
+
+                    <a
+                        href="#experience"
+                        className={activeSection === "experience" ? "active" : ""}
+                        onClick={() => setMenuOpen(false)}
+                    >
+                        Experiencia
                     </a>
 
                     <a
@@ -107,8 +136,12 @@ function Navbar() {
                 </nav>
 
                 <button
+                    type="button"
                     className="menu-button"
                     onClick={() => setMenuOpen(!menuOpen)}
+                    aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+                    aria-expanded={menuOpen}
+                    aria-controls="primary-navigation"
                 >
 
                     {menuOpen ? <HiOutlineX /> : <HiOutlineMenuAlt3 />}
