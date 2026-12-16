@@ -1,26 +1,79 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0B1117" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="author" content="Jean Kennedy Ortiz Velasquez" />
+    <meta name="description" content="Portafolio profesional de Jean Kennedy Ortiz Velasquez, estudiante de Ingeniería de Sistemas e Informática con experiencia en desarrollo web empresarial, Java, Spring Boot, MySQL, soporte técnico y telecomunicaciones." />
+
+    <link rel="canonical" href="https://www.jeankennedy.dev/" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0B0F14" />
-    <meta name="description" content="Portafolio de Jean Kennedy, desarrollador de software con experiencia en Java, Spring Boot, MySQL y telecomunicaciones." />
 
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://jeankennedy.dev/" />
-    <meta property="og:title" content="Jean Kennedy | Desarrollador de Software" />
-    <meta property="og:description" content="Portafolio de Jean Kennedy, desarrollador de software con experiencia en Java, Spring Boot, MySQL y telecomunicaciones." />
-    <meta property="og:image" content="https://jeankennedy.dev/og-image.png" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:url" content="https://www.jeankennedy.dev/" />
+    <meta property="og:site_name" content="Jean Kennedy — Portafolio profesional" />
+    <meta property="og:title" content="Jean Kennedy | Desarrollo de Software, Redes y Análisis de Datos" />
+    <meta property="og:description" content="Experiencia en desarrollo web empresarial, Java, Spring Boot, MySQL, soporte técnico y telecomunicaciones." />
+    <meta property="og:image" content="https://www.jeankennedy.dev/og-image.png" />
+    <meta property="og:image:alt" content="Portafolio profesional de Jean Kennedy" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Jean Kennedy | Desarrollador de Software" />
-    <meta name="twitter:description" content="Portafolio de Jean Kennedy, desarrollador de software con experiencia en Java, Spring Boot, MySQL y telecomunicaciones." />
-    <meta name="twitter:image" content="https://jeankennedy.dev/og-image.png" />
+    <meta name="twitter:title" content="Jean Kennedy | Desarrollo de Software, Redes y Análisis de Datos" />
+    <meta name="twitter:description" content="Portafolio profesional de Jean Kennedy: desarrollo de software, redes, telecomunicaciones y análisis de datos." />
+    <meta name="twitter:image" content="https://www.jeankennedy.dev/og-image.png" />
 
-    <title>Jean Kennedy | Desarrollador de Software</title>
+    <script>
+      (() => {
+        const preferredTheme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        let savedTheme = null;
+        try {
+          savedTheme = localStorage.getItem("portfolio-theme");
+        } catch {
+          savedTheme = null;
+        }
+        const theme = savedTheme || preferredTheme;
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#0B1117" : "#F4F8F8");
+      })();
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://www.jeankennedy.dev/#person",
+            "name": "Jean Kennedy Ortiz Velasquez",
+            "url": "https://www.jeankennedy.dev/",
+            "email": "mailto:jean@jeankennedy.dev",
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Universidad de Ciencias y Humanidades"
+            },
+            "knowsAbout": ["Desarrollo de software", "Java", "Spring Boot", "MySQL", "Redes y telecomunicaciones", "Análisis de datos"],
+            "sameAs": [
+              "https://github.com/kennedyok17",
+              "https://www.linkedin.com/in/jeankennedydev/"
+            ]
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://www.jeankennedy.dev/#profile",
+            "url": "https://www.jeankennedy.dev/",
+            "name": "Jean Kennedy — Portafolio profesional",
+            "mainEntity": { "@id": "https://www.jeankennedy.dev/#person" }
+          }
+        ]
+      }
+    </script>
+
+    <title>Jean Kennedy | Desarrollo de Software, Redes y Análisis de Datos</title>
   </head>
   <body>
     <div id="root"></div>

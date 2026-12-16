@@ -1,0 +1,22 @@
+.theme-toggle {
+    display: grid;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    color: var(--text-primary);
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.theme-toggle:hover {
+    color: var(--primary);
+    border-color: var(--border-accent);
+    transform: translateY(-2px);
+}
+
+.theme-toggle svg {
+    font-size: 1.2rem;
+}

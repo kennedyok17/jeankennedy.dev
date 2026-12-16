@@ -1,111 +1,51 @@
-import { motion } from "framer-motion";
-import {
-    FaChartBar,
-    FaCode,
-    FaDatabase,
-    FaLaptopCode,
-    FaNetworkWired,
-    FaServer,
-    FaTools
-} from "react-icons/fa";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 
 import "./Technologies.css";
 import { fadeUp, staggerContainer } from "../../animations";
-
-const techCategories = [
-    {
-        category: "Programación",
-        icon: FaCode,
-        items: ["Java", "JavaScript", "SQL", "VBA básico"]
-    },
-    {
-        category: "Frontend",
-        icon: FaLaptopCode,
-        items: ["HTML5", "CSS3", "JavaScript", "Thymeleaf", "React"]
-    },
-    {
-        category: "Backend",
-        icon: FaServer,
-        items: ["Java", "Spring Boot", "Spring Security"]
-    },
-    {
-        category: "Bases de datos",
-        icon: FaDatabase,
-        items: ["MySQL", "SQL Server", "MongoDB"]
-    },
-    {
-        category: "Herramientas",
-        icon: FaTools,
-        items: ["Git", "GitHub", "Visual Studio", "Visual Studio Code"]
-    },
-    {
-        category: "Ofimática y datos",
-        icon: FaChartBar,
-        items: [
-            "Excel intermedio",
-            "Fórmulas y tablas dinámicas",
-            "Macros VBA",
-            "Word",
-            "PowerPoint",
-            "Power BI básico"
-        ]
-    },
-    {
-        category: "Redes y telecomunicaciones",
-        icon: FaNetworkWired,
-        items: [
-            "Diagnóstico de conectividad",
-            "Atención de incidencias empresariales"
-        ]
-    }
-];
+import { technologyCategories, technologyFilters, technologyIcons } from "../../data/portfolio";
 
 function Technologies() {
+    const [activeFilter, setActiveFilter] = useState("Todas");
+    const visibleCategories = activeFilter === "Todas"
+        ? technologyCategories
+        : technologyCategories.filter((category) => category.filter === activeFilter);
+
     return (
-        <section className="technologies" id="technologies">
-            <div className="tech-container">
-                <div className="section-header">
-                    <span className="section-tag">Tecnologías</span>
-                    <h2 className="section-title">Conocimientos técnicos</h2>
-                    <p>
-                        Tecnologías y herramientas que he utilizado en desarrollo,
-                        análisis de datos y soporte de telecomunicaciones.
-                    </p>
-                </div>
+        <section className="technologies section-shell" id="technologies">
+            <div className="section-heading">
+                <span className="section-tag">Stack técnico</span>
+                <h2 className="section-title">Tecnologías y conocimientos técnicos</h2>
+                <p>Herramientas y tecnologías utilizadas durante mi experiencia profesional, formación académica y desarrollo de proyectos personales.</p>
+            </div>
 
-                <motion.div
-                    className="tech-grid"
-                    variants={staggerContainer}
-                    initial="hidden"
-                    whileInView="show"
-                    viewport={{ once: true, amount: 0.1 }}
-                >
-                    {techCategories.map((group) => {
-                        const Icon = group.icon;
+            <div className="tech-filters" aria-label="Filtrar tecnologías">
+                {technologyFilters.map((filter) => (
+                    <button type="button" className={activeFilter === filter ? "active" : ""} onClick={() => setActiveFilter(filter)} aria-pressed={activeFilter === filter} key={filter}>{filter}</button>
+                ))}
+            </div>
 
+            <motion.div className="tech-grid" variants={staggerContainer} initial="hidden" whileInView="show" viewport={{ once: true, amount: .08 }} layout>
+                <AnimatePresence mode="popLayout">
+                    {visibleCategories.map((category) => {
+                        const Icon = category.icon;
                         return (
-                            <motion.article
-                                className="tech-card"
-                                variants={fadeUp}
-                                key={group.category}
-                            >
+                            <motion.article className="tech-card surface-card" variants={fadeUp} initial="hidden" animate="show" exit={{ opacity: 0, scale: .96 }} layout key={category.title}>
                                 <div className="tech-card-heading">
-                                    <div className="tech-icon" aria-hidden="true">
-                                        <Icon />
-                                    </div>
-                                    <h3>{group.category}</h3>
+                                    <span className="tech-icon"><Icon aria-hidden="true" /></span>
+                                    <div><h3>{category.title}</h3><p>{category.context}</p></div>
                                 </div>
-
                                 <ul className="tech-list">
-                                    {group.items.map((item) => (
-                                        <li key={item}>{item}</li>
-                                    ))}
+                                    {category.items.map((item) => {
+                                        const Icon = technologyIcons[item];
+                                        return <li key={item} title={item}>{Icon && <Icon aria-hidden="true" />}<span>{item}</span></li>;
+                                    })}
                                 </ul>
                             </motion.article>
                         );
                     })}
-                </motion.div>
-            </div>
+                </AnimatePresence>
+            </motion.div>
         </section>
     );
 }

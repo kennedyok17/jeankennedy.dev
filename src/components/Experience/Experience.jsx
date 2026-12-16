@@ -1,80 +1,60 @@
 import { motion } from "framer-motion";
+import { FaArrowRight, FaBriefcase, FaMapMarkerAlt } from "react-icons/fa";
+import { HiOutlineChevronDown } from "react-icons/hi";
 
 import "./Experience.css";
 import { fadeUp, staggerContainer } from "../../animations";
-
-const experiences = [
-    {
-        company: "RESORCORP S.A.C",
-        role: "Practicante de Desarrollo de Software",
-        period: "Marzo 2026 – Julio 2026",
-        summary:
-            "Participé en el análisis, diseño, desarrollo e implementación de un sistema web de inventarios y despacho utilizado por la empresa.",
-        highlights: [
-            "Desarrollo con Java, Spring Boot, Thymeleaf, JavaScript y MySQL.",
-            "Implementación de funcionalidades de inventario, productos, clientes, despachos y Kardex."
-        ]
-    },
-    {
-        company: "LEVEL7 S.A.C.",
-        role: "Técnico de Telecomunicaciones",
-        period: "Agosto 2026 – Septiembre 2026",
-        summary:
-            "Atendí y realicé seguimiento de incidencias técnicas en servicios de telecomunicaciones para clientes empresariales.",
-        highlights: [
-            "Diagnóstico de fallas de conectividad e infraestructura de red.",
-            "Coordinación con proveedores y terceros para la resolución de incidencias."
-        ]
-    }
-];
+import { experiences, technologyIcons } from "../../data/portfolio";
 
 function Experience() {
     return (
-        <section className="experience" id="experience">
-            <div className="experience-container">
-                <div className="section-header">
-                    <span className="section-tag">Experiencia</span>
-                    <h2 className="section-title">Experiencia profesional</h2>
-                    <p>
-                        Experiencia aplicada en desarrollo de sistemas empresariales
-                        y atención técnica de servicios de telecomunicaciones.
-                    </p>
-                </div>
+        <section className="experience section-shell" id="experience">
+            <div className="section-heading">
+                <span className="section-tag">Trayectoria</span>
+                <h2 className="section-title">Experiencia profesional</h2>
+                <p>Experiencia real en desarrollo de sistemas empresariales y soporte técnico de telecomunicaciones, presentada desde la posición más reciente.</p>
+            </div>
 
-                <motion.div
-                    className="experience-grid"
-                    variants={staggerContainer}
-                    initial="hidden"
-                    whileInView="show"
-                    viewport={{ once: true, amount: 0.2 }}
-                >
-                    {experiences.map((experience) => (
-                        <motion.article
-                            className="experience-card"
-                            variants={fadeUp}
-                            key={experience.company}
-                        >
-                            <div className="experience-heading">
-                                <div>
-                                    <span className="experience-company">
-                                        {experience.company}
-                                    </span>
-                                    <h3>{experience.role}</h3>
-                                </div>
+            <motion.div className="experience-timeline" variants={staggerContainer} initial="hidden" whileInView="show" viewport={{ once: true, amount: .12 }}>
+                {experiences.map((experience, index) => (
+                    <motion.article className="timeline-item" variants={fadeUp} key={experience.id}>
+                        <div className="timeline-marker" aria-hidden="true"><span>0{index + 1}</span></div>
+                        <div className="timeline-card surface-card">
+                            <div className="timeline-topline">
+                                <span className="timeline-type"><FaBriefcase /> {experience.type}</span>
                                 <time>{experience.period}</time>
                             </div>
+                            <div className="timeline-heading">
+                                <div>
+                                    <p className="timeline-company">{experience.company}</p>
+                                    <h3>{experience.role}</h3>
+                                </div>
+                                <div className="timeline-meta">
+                                    <span><FaMapMarkerAlt /> {experience.location}</span>
+                                    <span>{experience.modality}</span>
+                                </div>
+                            </div>
+                            <p className="timeline-description">{experience.description}</p>
 
-                            <p>{experience.summary}</p>
-
-                            <ul>
-                                {experience.highlights.map((highlight) => (
-                                    <li key={highlight}>{highlight}</li>
-                                ))}
+                            <ul className="timeline-tech" aria-label={`Tecnologías y herramientas en ${experience.company}`}>
+                                {experience.technologies.map((technology) => {
+                                    const Icon = technologyIcons[technology];
+                                    return <li key={technology}>{Icon && <Icon aria-hidden="true" />}{technology}</li>;
+                                })}
                             </ul>
-                        </motion.article>
-                    ))}
-                </motion.div>
-            </div>
+
+                            <details className="timeline-details">
+                                <summary>Ver responsabilidades <HiOutlineChevronDown aria-hidden="true" /></summary>
+                                <ul>{experience.responsibilities.map((responsibility) => <li key={responsibility}>{responsibility}</li>)}</ul>
+                            </details>
+
+                            {experience.projectHref && (
+                                <a className="timeline-project" href={experience.projectHref}>Ver proyecto relacionado <FaArrowRight aria-hidden="true" /></a>
+                            )}
+                        </div>
+                    </motion.article>
+                ))}
+            </motion.div>
         </section>
     );
 }

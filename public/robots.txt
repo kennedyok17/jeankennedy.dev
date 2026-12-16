@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jeankennedy.dev/sitemap.xml
+Sitemap: https://www.jeankennedy.dev/sitemap.xml

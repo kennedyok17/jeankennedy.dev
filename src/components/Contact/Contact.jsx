@@ -1,176 +1,69 @@
 import { motion } from "framer-motion";
 import { toast } from "sonner";
+import { FaCopy, FaDownload, FaEnvelope, FaGithub, FaLinkedin, FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 
 import "./Contact.css";
-import { fadeUp } from "../../animations";
+import { fadeUp, staggerContainer } from "../../animations";
+import { siteConfig } from "../../data/portfolio";
+import { copyText } from "../../utils/copyText";
 
-import {
-    FaGithub,
-    FaLinkedin,
-    FaEnvelope,
-    FaWhatsapp,
-    FaPhoneAlt
-} from "react-icons/fa";
+const contactChannels = [
+    { label: "LinkedIn", value: "jeankennedydev", href: siteConfig.linkedin, icon: FaLinkedin },
+    { label: "GitHub", value: "kennedyok17", href: siteConfig.github, icon: FaGithub },
+    { label: "WhatsApp", value: siteConfig.phoneDisplay, href: siteConfig.whatsapp, icon: FaWhatsapp }
+];
 
-const copyEmail = async () => {
+async function copyContact(value, successMessage, errorMessage) {
     try {
-        await navigator.clipboard.writeText("jean@jeankennedy.dev");
-        toast.success("Correo copiado");
+        await copyText(value);
+        toast.success(successMessage);
     } catch {
-        toast.error("No se pudo copiar el correo");
+        toast.error(errorMessage);
     }
-};
+}
 
 function Contact() {
-
     return (
+        <section className="contact section-shell" id="contact">
+            <motion.div className="contact-layout" variants={staggerContainer} initial="hidden" whileInView="show" viewport={{ once: true, amount: .12 }}>
+                <motion.div className="contact-intro" variants={fadeUp}>
+                    <span className="section-tag">Contacto</span>
+                    <h2 className="section-title">Hablemos de tecnología</h2>
+                    <p>Estoy interesado en nuevas oportunidades profesionales, proyectos tecnológicos y colaboraciones en desarrollo de software, soporte TI, telecomunicaciones y análisis de datos.</p>
+                    <p>Si tienes una propuesta o deseas conocer más sobre mi experiencia, no dudes en contactarme.</p>
+                    <div className="contact-primary-actions">
+                        <a className="btn-primary" href={`mailto:${siteConfig.email}`}><FaEnvelope /> Enviar correo</a>
+                        <a className="btn-secondary" href={siteConfig.cvPath} download={siteConfig.cvDownloadName}><FaDownload /> Descargar CV</a>
+                    </div>
+                </motion.div>
 
-        <motion.section
-            className="contact"
-            id="contact"
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once:true }}
-        >
-
-            <div className="contact-container">
-
-                <span className="section-tag">
-                    Contacto
-                </span>
-
-                <h2 className="section-title">
-                    Hablemos
-                </h2>
-
-                <p>
-                    Actualmente me encuentro desarrollando proyectos y siempre
-                    estoy abierto a nuevas oportunidades, colaboraciones o
-                    propuestas profesionales.
-                </p>
-
-                <div className="contact-cards">
-
-                    <button
-                        type="button"
-                        onClick={copyEmail}
-                        className="contact-card"
-                    >
-
-                        <FaEnvelope />
-
-                        <div className="contact-card-info">
-
-                            <h3>Correo</h3>
-
-                            <span>
-                                jean@jeankennedy.dev
-                            </span>
-
-                        </div>
-
+                <motion.div className="contact-panel surface-card" variants={fadeUp}>
+                    <p className="contact-name">{siteConfig.name}</p>
+                    <button type="button" className="contact-email" onClick={() => copyContact(siteConfig.email, "Correo copiado", "No se pudo copiar el correo")}>
+                        <span><FaEnvelope /><small>Correo profesional</small><strong>{siteConfig.email}</strong></span><FaCopy aria-hidden="true" />
                     </button>
 
-                    <a
-                        href="https://www.linkedin.com/in/kennedyook17/"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="contact-card"
-                    >
+                    <div className="contact-channels">
+                        {contactChannels.map((channel) => {
+                            const Icon = channel.icon;
+                            return (
+                                <a href={channel.href} target="_blank" rel="noreferrer" className="contact-channel" key={channel.label}>
+                                    <Icon aria-hidden="true" /><span><small>{channel.label}</small><strong>{channel.value}</strong></span>
+                                </a>
+                            );
+                        })}
+                    </div>
 
-                        <FaLinkedin />
-
-                        <div className="contact-card-info">
-
-                            <h3>LinkedIn</h3>
-
-                            <span>
-                                Conectemos
-                            </span>
-
-                        </div>
-
-                    </a>
-
-                    <a
-                        href="https://github.com/kennedyok17"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="contact-card"
-                    >
-
-                        <FaGithub />
-
-                        <div className="contact-card-info">
-
-                            <h3>GitHub</h3>
-
-                            <span>
-                                Ver repositorios
-                            </span>
-
-                        </div>
-
-                    </a>
-
-                    <a
-                        href="https://wa.me/51920863068"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="contact-card"
-                    >
-
-                        <FaWhatsapp />
-
-                        <div className="contact-card-info">
-
-                            <h3>WhatsApp</h3>
-
-                            <span>
-                                +51 920 863 068
-                            </span>
-
-                        </div>
-
-                    </a>
-
-                    <a
-                        href="tel:+51920863068"
-                        className="contact-card"
-                    >
-
-                        <FaPhoneAlt />
-
-                        <div className="contact-card-info">
-
-                            <h3>Llamada</h3>
-
-                            <span>
-                                +51 920 863 068
-                            </span>
-
-                        </div>
-
-                    </a>
-
-                </div>
-
-                <a
-                    href="mailto:jean@jeankennedy.dev"
-                    className="btn-primary"
-                >
-
-                    Enviar correo
-
-                </a>
-
-            </div>
-
-        </motion.section>
-
+                    <div className="phone-actions">
+                        <button type="button" className="contact-email contact-phone" onClick={() => copyContact(siteConfig.phoneDisplay, "N\u00famero copiado", "No se pudo copiar el n\u00famero")}>
+                            <span><FaPhoneAlt /><small>Llamar</small><strong>{siteConfig.phoneDisplay}</strong></span>
+                            <FaCopy aria-hidden="true" />
+                        </button>
+                    </div>
+                </motion.div>
+            </motion.div>
+        </section>
     );
-
 }
 
 export default Contact;

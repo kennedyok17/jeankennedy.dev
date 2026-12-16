@@ -1,102 +1,44 @@
 import { motion } from "framer-motion";
-import { FaMapMarkerAlt } from "react-icons/fa";
+import { FaDownload, FaEye } from "react-icons/fa";
 
 import "./About.css";
-import { fadeUp } from "../../animations";
+import { fadeUp, staggerContainer } from "../../animations";
+import { aboutCards, siteConfig } from "../../data/portfolio";
 
 function About() {
     return (
-        <motion.section
-            className="about"
-            id="about"
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once:true }}
-        >
-
-            <div className="about-container">
-
-                <div className="about-left">
-
-                    <span className="section-tag">
-                        Sobre mí
-                    </span>
-
-                    <h2 className="section-title">
-                        Perfil profesional
-                    </h2>
-
-                    <p>
-                        Combino experiencia en desarrollo de software empresarial
-                        y soporte de telecomunicaciones. He participado en el ciclo
-                        de construcción de aplicaciones web, desde el análisis y
-                        diseño hasta su implementación, y en la atención de
-                        incidencias de conectividad para clientes empresariales.
-                    </p>
-
-                    <div className="about-cv-buttons">
-
-
-                        <a
-                            href="/cv/V4_Jean_Kennedy.pdf"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="btn-secondary"
-                        >
-                            Ver CV
-                        </a>
-
-                        <a
-                            href="/cv/V4_Jean_Kennedy.pdf"
-                            download="Jean_Kennedy_CV_V4.pdf"
-                            className="btn-primary"
-                        >
-                            Descargar CV
-                        </a>
-
-
-
-                    </div>
-
-                </div>
-
-                <div className="about-right">
-
-                    <div className="info-card">
-
-                        <h3>Formación académica</h3>
-
-                        <ul className="info-list">
-
-                            <li>Estudiante de Ingeniería de Sistemas e Informática</li>
-                            <li>Orientación al desarrollo de software y redes</li>
-
-                        </ul>
-
-                    </div>
-
-                    <div className="info-card">
-
-                        <h3>Ubicación</h3>
-
-                        <p><FaMapMarkerAlt />Lima - Perú</p>
-
-                    </div>
-
-                    <div className="info-card">
-
-                        <h3>Enfoque profesional</h3>
-
-                        <p>Aplicaciones empresariales • Telecomunicaciones</p>
-
-                    </div>
-
-                </div>
-
+        <section className="about section-shell" id="about">
+            <div className="section-heading section-heading--left">
+                <h2 className="section-title">Mi perfil profesional</h2>
             </div>
 
-        </motion.section>
+            <motion.div className="about-bento" variants={staggerContainer} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.12 }}>
+                <motion.article className="about-story bento-card" variants={fadeUp}>
+                    <span className="bento-index">01 / Perfil</span>
+                    <p>Estudiante de Ingeniería de Sistemas e Informática en la UCH, próximo al octavo ciclo.</p>
+                    <p>Experiencia en análisis, desarrollo e implementación de sistemas web empresariales con Java, Spring Boot y MySQL, además de soporte técnico y telecomunicaciones.</p>
+                    <p>Formación complementaria en Python, Big Data, análisis de datos y Power BI. Destaco por mi capacidad de análisis, resolución de problemas y aprendizaje continuo.</p>
+                    <div className="about-actions">
+                        <a href={siteConfig.cvPath} target="_blank" rel="noreferrer" className="btn-secondary"><FaEye /> Visualizar CV</a>
+                        <a href={siteConfig.cvPath} download={siteConfig.cvDownloadName} className="btn-primary"><FaDownload /> Descargar CV</a>
+                    </div>
+                </motion.article>
+
+                {aboutCards.map((card, index) => {
+                    const Icon = card.icon;
+                    return (
+                        <motion.article className={`about-card about-card--${card.id} bento-card`} variants={fadeUp} key={card.id}>
+                            <div className="about-card-heading">
+                                <span className="about-card-icon"><Icon aria-hidden="true" /></span>
+                                <span className="bento-index">0{index + 2}</span>
+                            </div>
+                            <h3>{card.title}</h3>
+                            <ul>{card.items.map((item) => <li key={item}>{item}</li>)}</ul>
+                        </motion.article>
+                    );
+                })}
+            </motion.div>
+        </section>
     );
 }
 
